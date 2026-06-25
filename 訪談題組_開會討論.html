@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本地熱訪談題組｜開會討論版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;background:#f0f2f5;display:flex;min-height:100vh;font-size:15px;color:#222}
+
+/* Sidebar */
+#sidebar{width:160px;background:#fff;border-right:1px solid #e4e4e4;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:20;padding:16px 0}
+#sidebar h2{font-size:11px;font-weight:700;color:#aaa;letter-spacing:1px;text-transform:uppercase;padding:0 14px 10px}
+.nav-item{display:block;width:100%;padding:9px 14px;text-align:left;border:none;background:none;cursor:pointer;font-size:13.5px;color:#555;border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:#f5f7fa;color:#333}
+.nav-item.active{border-left-color:#2563eb;color:#1d4ed8;background:#eff6ff;font-weight:600}
+.nav-divider{height:1px;background:#f0f0f0;margin:8px 0}
+
+/* Toolbar */
+#toolbar{position:fixed;top:0;left:160px;right:0;height:50px;background:#fff;border-bottom:1px solid #e4e4e4;display:flex;align-items:center;padding:0 20px;gap:8px;z-index:10}
+#toolbar h1{font-size:15px;font-weight:700;color:#111;margin-right:10px}
+.tb-btn{padding:5px 13px;border-radius:6px;font-size:13px;cursor:pointer;border:1px solid #ddd;background:#fff;color:#555;transition:all .15s}
+.tb-btn:hover{background:#f5f7fa;border-color:#ccc}
+.tb-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.tb-btn.primary:hover{background:#1d4ed8}
+#count-badge{margin-left:auto;font-size:13px;color:#888;background:#f0f2f5;padding:4px 12px;border-radius:99px}
+
+/* Main */
+#main{margin-left:160px;padding:70px 24px 40px;max-width:820px}
+
+/* Institution header */
+.inst-header{margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #e4e4e4}
+.inst-header h2{font-size:22px;font-weight:700;color:#111;margin-bottom:4px}
+.inst-header p{font-size:13px;color:#888}
+
+/* Section */
+.q-section{margin-bottom:8px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#aaa;margin:20px 0 8px;padding-left:2px}
+
+/* Question card */
+.q-card{background:#fff;border-radius:10px;margin-bottom:8px;border:1px solid #e8e8e8;transition:border-color .15s;overflow:hidden}
+.q-card.checked{border-color:#93c5fd;background:#fafcff}
+.q-card.hidden{display:none}
+
+.q-top{display:flex;align-items:flex-start;padding:13px 15px;gap:11px;cursor:pointer;user-select:none}
+.q-top:hover{background:#fafafa}
+.q-card.checked .q-top:hover{background:#f0f7ff}
+
+.q-check{width:17px;height:17px;cursor:pointer;margin-top:3px;flex-shrink:0;accent-color:#2563eb}
+.q-num{font-size:12px;font-weight:700;color:#bbb;margin-top:4px;flex-shrink:0;min-width:22px}
+.q-title{flex:1;font-size:14.5px;color:#1a1a1a;line-height:1.55}
+.q-right{display:flex;align-items:center;gap:7px;flex-shrink:0;margin-top:2px}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.badge-orig{background:#fef9c3;color:#854d0e;border:1px solid #fde68a}
+.badge-new{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.badge-common{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.chevron{color:#ccc;font-size:16px;transition:transform .2s;line-height:1}
+.q-card.open .chevron{transform:rotate(180deg)}
+
+/* Expanded body */
+.q-body{display:none;padding:0 15px 14px 48px;border-top:1px solid #f0f0f0}
+.q-card.open .q-body{display:block}
+
+.q-context{font-size:13.5px;color:#555;line-height:1.75;margin-top:12px;background:#f8f9fa;padding:10px 13px;border-radius:7px;border-left:3px solid #d1d5db}
+
+.q-probes{margin-top:10px}
+.q-probes .probe-label{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.probe-item{font-size:13px;color:#666;line-height:1.65;padding-left:14px;position:relative;margin-top:3px}
+.probe-item::before{content:"→";position:absolute;left:0;color:#bbb}
+
+.q-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.meta-box{background:#f8f9fa;border-radius:7px;padding:9px 12px}
+.meta-box .mlabel{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.meta-box p{font-size:13px;color:#555;line-height:1.65}
+
+/* Literature chips */
+.lit-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:8px;border-top:1px solid #f0f0f0}
+.lit-label{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;width:100%}
+.lit-chip{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;cursor:default;white-space:nowrap}
+.lit-chip[title]:hover{opacity:.8}
+.lit-P{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.lit-N{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.lit-S{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.lit-L{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.lit-I{background:#ccfbf1;color:#065f46;border:1px solid #5eead4}
+.lit-V{background:#f3f4f6;color:#374151;border:1px solid #d1d5db}
+.lit-J{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+
+/* View: show only checked */
+body.show-only .q-card:not(.checked){display:none}
+
+/* Sections toggle */
+.inst-section{display:none}
+.inst-section.active{display:block}
+
+/* Legend */
+.legend{display:flex;gap:12px;align-items:center;font-size:12px;color:#777;margin-top:2px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+
+/* Lit legend box */
+.lit-legend{margin-top:16px;background:#f8f9fa;border-radius:8px;padding:10px 12px;border:1px solid #ebebeb}
+.lit-legend-title{font-size:11px;font-weight:700;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.lit-legend-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11.5px;color:#555}
+
+@media print{
+  #sidebar,#toolbar{display:none}
+  #main{margin:0;padding:10px;max-width:100%}
+  .q-card{border:none;border-bottom:1px solid #e0e0e0;border-radius:0;page-break-inside:avoid}
+  .q-body{display:block!important}
+  .q-card:not(.checked){display:none}
+  .q-right{display:none}
+  .chevron{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav id="sidebar">
+  <h2>訪談機構</h2>
+  <button class="nav-item active" onclick="show('common')">🔷 共同題組</button>
+  <div class="nav-divider"></div>
+  <button class="nav-item" onclick="show('nedo')">NEDO</button>
+  <button class="nav-item" onclick="show('jogmec')">JOGMEC</button>
+  <button class="nav-item" onclick="show('criepi')">CRIEPI</button>
+  <button class="nav-item" onclick="show('jpower')">JPOWER</button>
+  <button class="nav-item" onclick="show('frea')">FREA</button>
+  <button class="nav-item" onclick="show('tohoku')">東北自然能源</button>
+  <div class="nav-divider"></div>
+  <div class="lit-legend">
+    <div class="lit-legend-title">文獻代碼</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-P">P</span> 政策總論</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-N">N</span> 核能排擠</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-S">S</span> 社會接受度</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-L">L</span> 法規/FIT</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-I">I</span> 機構設計</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-V">V</span> 近期期刊</div>
+    <div class="lit-legend-row"><span class="lit-chip lit-J">J</span> JPOWER案例</div>
+  </div>
+</nav>
+
+<!-- Toolbar -->
+<div id="toolbar">
+  <h1>日本地熱訪談</h1>
+  <button class="tb-btn" onclick="selectAll(true)">全選</button>
+  <button class="tb-btn" onclick="selectAll(false)">清除</button>
+  <button class="tb-btn" id="filterBtn" onclick="toggleFilter()">只看已選</button>
+  <button class="tb-btn" onclick="window.print()">列印已選</button>
+  <span id="count-badge">已選 0 題</span>
+</div>
+
+<!-- Main content -->
+<div id="main">
+
+<!-- COMMON -->
+<div class="inst-section active" id="sec-common">
+  <div class="inst-header">
+    <h2>共同題組</h2>
+    <p>所有機構適用</p>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#fef9c3;border:1px solid #fde68a"></span> 原始訪綱題目</span>
+      <span><span class="legend-dot" style="background:#f0fdf4;border:1px solid #bbf7d0"></span> 新增題目</span>
+    </div>
+  </div>
+</div>
+
+<!-- NEDO -->
+<div class="inst-section" id="sec-nedo">
+  <div class="inst-header">
+    <h2>NEDO</h2>
+    <p>新能源・産業技術総合開発機構</p>
+  </div>
+</div>
+
+<!-- JOGMEC -->
+<div class="inst-section" id="sec-jogmec">
+  <div class="inst-header">
+    <h2>JOGMEC</h2>
+    <p>石油天然ガス・金属鉱物資源機構</p>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#fef9c3;border:1px solid #fde68a"></span> 對應原始訪談大綱_JOGMEC.docx</span>
+    </div>
+  </div>
+</div>
+
+<!-- CRIEPI -->
+<div class="inst-section" id="sec-criepi">
+  <div class="inst-header">
+    <h2>CRIEPI 電力中央研究所</h2>
+    <p>受訪者：漥田 裕之</p>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#fef9c3;border:1px solid #fde68a"></span> 對應原始訪談大綱_CRIEPI.docx</span>
+    </div>
+  </div>
+</div>
+
+<!-- JPOWER -->
+<div class="inst-section" id="sec-jpower">
+  <div class="inst-header">
+    <h2>JPOWER 電源開発</h2>
+    <p>重點：Wasabizawa / Onikobe 案例</p>
+  </div>
+</div>
+
+<!-- FREA -->
+<div class="inst-section" id="sec-frea">
+  <div class="inst-header">
+    <h2>FREA 福島再生可能エネルギー研究所</h2>
+    <p></p>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#fef9c3;border:1px solid #fde68a"></span> 對應原始訪談大綱_FREA.docx</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOHOKU -->
+<div class="inst-section" id="sec-tohoku">
+  <div class="inst-header">
+    <h2>東北自然エネルギー</h2>
+    <p>民間中小型開發商視角</p>
+  </div>
+</div>
+
+</div><!-- /#main -->
+
+<script>
+// ─── LITERATURE CODES ───────────────────────────────────────────────
+const LIT = {
+  P1: {label:"P1", desc:"Yasukawa 2021 · NEDO/JOGMEC分工、技術路線圖", cat:"P"},
+  P2: {label:"P2", desc:"Yasukawa 2025 · 山葵澤、鬼首案例、FIT效果演變", cat:"P"},
+  P3: {label:"P3", desc:"Tosha et al. 2025 · 第七次能基計、2025現況（JOGMEC研究員）", cat:"P"},
+  P4: {label:"P4", desc:"Hymans 2021 · 核能政治失靈導致地熱停滯", cat:"P"},
+  P5: {label:"P5", desc:"IEA 2024 · 政府風險共擔機制是全球地熱規模化關鍵", cat:"P"},
+  N1: {label:"N1", desc:"Taghizadeh-Hesary et al. 2020 · VECM財政效果分析（1974–2017）", cat:"N"},
+  N2: {label:"N2", desc:"Incerti & Lipscy 2021 · 核能鎖定機制阻礙再生能源發展", cat:"N"},
+  N3: {label:"N3", desc:"Hymans 2015 · 否決者理論、核村優先序機制", cat:"N"},
+  N4: {label:"N4", desc:"Zhao et al. 2022 · 排擠效應反向框架（VRE↑→核能↓→化石填補）", cat:"N"},
+  N5: {label:"N5", desc:"Sokolowski & Kurokawa 2022 · 能源正義、地熱無獨立優先地位", cat:"N"},
+  S1: {label:"S1", desc:"Kubota et al. 2013 · 社會接受度障礙基準論文（Energy Policy）", cat:"S"},
+  S2: {label:"S2", desc:"Hymans & Uchikoshi 2022 · 溫泉旅館密度↑→開發可能性↓", cat:"S"},
+  S3: {label:"S3", desc:"Masuda et al. 2022 · 意見領袖ABM模型、土湯溫泉案例", cat:"S"},
+  S4: {label:"S4", desc:"Shinozaki et al. 2025 · 風險緩解措施＞財務補償（賽局理論）", cat:"S"},
+  S5: {label:"S5", desc:"Shortall & Kharrazi 2017 · 集體主義→社區共識為最優先挑戰", cat:"S"},
+  L1: {label:"L1", desc:"Yousefi et al. 2018 · 公園法規鬆綁後進展評估（SGW）", cat:"L"},
+  L2: {label:"L2", desc:"REI 2017 · FIT五年評估、地熱進展緩慢、差異化工具", cat:"L"},
+  I1: {label:"I1", desc:"adelphi/REI 2025 · NEDO/JOGMEC分工詳述（日德比較）", cat:"I"},
+  I2: {label:"I2", desc:"Koike et al. 2008 · JNOC→JOGMEC制度轉型背景", cat:"I"},
+  I3: {label:"I3", desc:"Yasukawa et al. 2018 · 地熱計畫自然-社會環境整合框架", cat:"I"},
+  V1: {label:"V1", desc:"Saishu et al. 2025 · 利害關係人隱性需求（Geothermics）", cat:"V"},
+  V2: {label:"V2", desc:"Mah et al. 2021 · 核鐵三角、後福島審議民主", cat:"V"},
+  V3: {label:"V3", desc:"Andrews-Speed & Putra 2024 · 核村改革、NRA獨立化", cat:"V"},
+  V4: {label:"V4", desc:"Fraser & Aldrich 2020 · 福島後日本地方能源行為者轉型", cat:"V"},
+  V5: {label:"V5", desc:"Maekawa et al. 2022 · FIT→FIP轉換、長週期投資動機弱化", cat:"V"},
+  V6: {label:"V6", desc:"Sugiyama & Muto 2022 · 政策分析能力（日德美）、知識集中METI", cat:"V"},
+  V7: {label:"V7", desc:"Hager & Hamagami 2020 · 地方RE計畫（日德）、制度化程度", cat:"V"},
+  Yanai: {label:"Yanai'24", desc:"Yanai 2024 SGW49 · 鬼首更新工程技術報告", cat:"J"},
+  Sasaki: {label:"Sasaki'18", desc:"Sasaki et al. 2018 SGW43 · 山葵澤新建技術報告", cat:"J"},
+  Todaka: {label:"Todaka'25", desc:"Todaka et al. 2025 · 鬼首地化流動模型（Geothermics）", cat:"J"}
+};
+
+// ─── DATA ───────────────────────────────────────────────────────────
+
+const DATA = {
+
+common: {
+  label: "共同題組",
+  sections: [
+    {
+      title: "開場",
+      qs: [
+        { id:"c0", title:"請先介紹您在機構的職務，主要負責哪些地熱相關業務，以及工作年資。",
+          context:"確認受訪者的制度位置，後續問題的深度可以據此調整。",
+          probes:[], core:null, taiwan:null, orig:false, lit:[] }
+      ]
+    },
+    {
+      title: "核能與地熱的預算排擠",
+      qs: [
+        { id:"c1", title:"貴機構的地熱預算（或比重），2011 年前後有沒有明顯的結構性變化？",
+          context:"福島事故後，核能的政治地位改變，理論上地熱應受惠——但實際預算數字未必如此。",
+          probes:["如果趨勢不明顯，可問：有沒有感覺某個時間點地熱特別被重視，或反而被排在後面？"],
+          core:"核能-地熱排擠效應的直接量化指標。", taiwan:"台灣 2025 年非核政策後，地熱理論上有更多空間，但日本的例子提醒政治信號未必等於預算。", orig:false, lit:["N1","P3"] },
+        { id:"c2", title:"核能相關支出（維運、除役、安全補強）有沒有在某段時期對地熱的資源配置造成競爭壓力？有沒有具體的情境？",
+          context:"這個問題比較敏感，如果對方不願直接回答，可以退一步問「政策優先序」的感受，而不是預算數字。",
+          probes:["如對方說「沒有排擠」：若兩者都被定位為無碳基載電力，有沒有在倡議層面爭過同一個論述空間？"],
+          core:"排擠機制是預算直接競爭，還是透過政策論述框架的排擠，兩者含義不同。", taiwan:null, orig:false, lit:["N2","N3","V2"] },
+        { id:"c3", title:"能源基本計畫的修訂過程中，地熱的預算地位有沒有因為核能政策方向的改變而升降？",
+          context:"日本每隔幾年修訂能源基本計畫，每次修訂都是政策優先序重新排列的時機。",
+          probes:["可以問：哪個版本的能基計對地熱最有利？哪個最不利？"],
+          core:"政策文件中的優先序變化，是比實際預算數字更容易觀察的替代指標。", taiwan:null, orig:false, lit:["P3"] },
+        { id:"c4", title:"您覺得「排擠效應」確實存在嗎？如果存在，主要是透過哪種機制發生的——直接預算競爭、政治優先序、還是人力資源的流動？",
+          context:"這是研究的核心假說，請受訪者自己評估，不要引導答案。",
+          probes:["有沒有「消去法」的邏輯——核能重啟前景影響了地熱被納入長期規劃的力道？"],
+          core:"讓受訪者從自身立場直接評估假說，是最有學術說服力的一手資料。", taiwan:null, orig:false, lit:["N1","N2","N3","N4"] }
+      ]
+    },
+    {
+      title: "國際合作",
+      qs: [
+        { id:"c5", title:"貴機構目前參與哪些地熱相關的國際合作計畫或組織（IEA GIA、IGA、雙邊協議等）？",
+          context:"了解現況。",
+          probes:[], core:null, taiwan:null, orig:false, lit:[] },
+        { id:"c6", title:"哪些國家或機構的合作最深入？主要合作形式是什麼——技術移轉、聯合研究、人員交流，還是共同出資？",
+          context:"深入了解合作的實質內容，而不只是名義上的協議清單。",
+          probes:["合作中最難克服的障礙是什麼（技術落差、法規歧異、智財、政治因素）？"],
+          core:null, taiwan:null, orig:false, lit:[] },
+        { id:"c7", title:"在這些合作中，日本主要是技術輸出方還是引進方？有沒有哪些特定領域已形成明顯的比較優勢？",
+          context:"有些技術（如小型二元循環、泉源保護）日本可能居於領先位置。",
+          probes:["日本特有的地熱技術，有沒有真正輸出到其他國家、且對方在使用的案例？"],
+          core:"釐清日本在全球地熱技術體系中的定位。", taiwan:null, orig:false, lit:[] },
+        { id:"c8", title:"地熱國際合作有沒有與日本 ODA 或外交政策掛鉤（如東南亞、非洲的地熱援助）？這對日本國內的地熱發展有沒有帶來什麼回流效益？",
+          context:"海外地熱援助計畫有時會帶動日本本國技術的升級或商業化機會。",
+          probes:[], core:null, taiwan:"台灣目前沒有系統性的地熱國際合作網絡，日本的外交-技術連結模式有直接參考價值。", orig:false, lit:["P5","I1"] }
+      ]
+    },
+    {
+      title: "日本地熱發展模式",
+      qs: [
+        { id:"c9", title:"您怎麼描述日本地熱開發的「模式」？跟冰島、美國、印尼、肯亞比，日本模式最核心的特徵是什麼？",
+          context:"這是個開放式問題，讓受訪者自己定義日本模式，而不是用研究者的框架去套。",
+          probes:[], core:"讓受訪者界定比較基準，比研究者自己界定更有說服力。", taiwan:null, orig:false, lit:["P4","P1"] },
+        { id:"c10", title:"日本地熱長期集中在九州和東北，這主要是資源分布的自然結果，還是政策刻意塑造的？",
+          context:"地理集中可能反映技術可及性，也可能是政策補助設計的結果。",
+          probes:[], core:null, taiwan:null, orig:false, lit:[] },
+        { id:"c11", title:"2012 年放寬國立公園的地熱限制之後，實際推進狀況怎麼樣？限制主要來自技術、法規，還是地方接受度？",
+          context:"這是評估法規鬆綁政策有效性的關鍵問題，超過十年了，應該有具體的觀察。",
+          probes:["有沒有明明法規已經鬆綁，但還是卡在其他環節的案例？"],
+          core:"法規工具的邊界效果——鬆綁了但沒有帶來開發，說明障礙不在法規本身。", taiwan:"台灣地熱資源也集中在保育區附近，日本的公園鬆綁評估很有參考價值。", orig:false, lit:["L1"] },
+        { id:"c12", title:"您認為日本地熱現在最大的瓶頸是什麼——資源探勘不足、技術限制、資金，還是社會接受度？",
+          context:"請受訪者排列優先序，不同立場的人往往有不同答案，正是我們需要的多元視角。",
+          probes:[], core:"識別真正的瓶頸是設計有效政策工具的前提。", taiwan:null, orig:false, lit:["S1","P4"] }
+      ]
+    },
+    {
+      title: "閉場",
+      qs: [
+        { id:"c13", title:"以您的觀察，日本地熱政策未來 10 年最可能的發展方向是什麼？",
+          context:null, probes:[], core:null, taiwan:null, orig:false, lit:[] },
+        { id:"c14", title:"有沒有我們應該訪談但還沒列入計畫的機構或個人？有沒有特別推薦的報告或資料？",
+          context:null, probes:[], core:null, taiwan:null, orig:false, lit:[] }
+      ]
+    }
+  ]
+},
+
+nedo: {
+  label: "NEDO",
+  sections: [
+    {
+      title: "機構分工與角色",
+      qs: [
+        { id:"n1", title:"NEDO 與 JOGMEC 在地熱領域，實際上是怎麼分工的？兩者之間有正式的協調機制嗎？有沒有業務重疊的地方？",
+          context:"NEDO 主攻技術研發，JOGMEC 負責試掘補助，兩者的分界從外部看不太清楚。",
+          probes:["有沒有哪個環節是兩者都沒人管的空白地帶？"],
+          core:"釐清機構分工是分析政策效率的前提。", taiwan:"台灣缺乏雙軌機構分工，理解日本邏輯有助於台灣的制度設計。", orig:false, lit:["P1","I1"] },
+        { id:"n2", title:"NEDO 補助的技術研發成果，怎麼轉移到民間開發商手上？從 NEDO 計畫到實際商業應用，通常要多久？有沒有「研發完成但業者不願意接手」的情況？",
+          context:"地熱技術知識高度場域特殊，加上探勘風險高，研發成果轉商業化不是自動發生的。",
+          probes:["'Valley of Death' 現象——技術研發完成但資金跟不上的情形，有多普遍？"],
+          core:"技術中介機構的知識轉移效率，是判斷公共 R&D 效益的關鍵。", taiwan:"台灣工研院地熱研究成果主要留在公部門，與民間業者的銜接更薄弱。", orig:false, lit:["P1"] },
+        { id:"n3", title:"地熱人才的培育現況如何？1990 年代後地熱開發停滯造成的「世代斷層」，現在有沒有改善跡象？",
+          context:"地熱需要地質、鑽井、儲層等跨領域專才，很難透過一般教育培訓，要靠長期現場積累。",
+          probes:["和大學或業界有哪些合作機制？"],
+          core:"人才是產業長期能力的基礎，也是地熱相對核能的制度劣勢之一。", taiwan:"台灣地熱人才極為稀缺，尚無系統性培育機制。", orig:false, lit:[] },
+        { id:"n_g7", title:"NEDO 的技術評估報告，在 METI 制定能源基本計畫和年度預算優先序時，實際上能發揮多大的倡議影響力？NEDO 有沒有機制讓地熱研究直接影響預算決策，而不只是提供技術參考？",
+          context:"Sugiyama & Muto 2022 指出日本政策知識高度集中於 METI，NEDO 等執行機構的知識能否上達決策圈值得釐清。",
+          probes:["如果倡議效果有限，NEDO 如何看待自己在預算政治中的角色定位？"],
+          core:"知識生產機構的政策倡議能力，是判斷公共 R&D 投資能否有效轉化為政策優先序的關鍵。", taiwan:null, orig:false, isNew:true, lit:["V6"] }
+      ]
+    },
+    {
+      title: "預算結構與 GX 定位",
+      qs: [
+        { id:"n4", title:"福島事故前後，NEDO 在地熱領域的預算規模或比重，有沒有結構性的改變？預算的高峰期和低谷期分別在什麼時候？",
+          context:"這是驗證核能-地熱排擠效應假說最直接的量化問題。",
+          probes:["如果無法給絕對數字，可以問相對趨勢或比較感受。"],
+          core:"預算變化軌跡是排擠效應研究最直接的實證指標。", taiwan:"台灣 2025 非核後地熱應有更多空間，但日本的例子提醒需要看實際執行。", orig:false, lit:["N1","P4"] },
+        { id:"n5", title:"GX 政策對地熱的定位，您覺得是「不可缺的一環」，還是實際上仍在邊緣？核能重啟的優先序，有沒有影響到 NEDO 對地熱計畫的資源配置？",
+          context:"GX 框架在論述上強調核能與再生能源並進，但地熱在實際政策文件中的能見度仍有限。",
+          probes:["GX 之後，有沒有地熱計畫在執行層面得到更多資源？"],
+          core:"地熱的論述框架定位決定它能否進入「核心預算保護」的領域。", taiwan:null, orig:false, lit:["P3","N5"] },
+        { id:"n6", title:"您覺得地熱在 NEDO 整體能源 R&D 組合中，理想上應該佔多大比重？目前有沒有達到？若沒達到，最主要的障礙是什麼？",
+          context:"讓受訪者自己評估「現狀與理想的差距」，間接揭示制度約束。",
+          probes:[], core:null, taiwan:"台灣公部門地熱 R&D 幾乎為零，日本 NEDO 的預算結構是重要的對照基準。", orig:false, lit:[] },
+        { id:"n_g1", title:"2012 年 NRA（原子力規制委員会）成立後，核能審查制度獨立化，是否對 NEDO 地熱預算的分配邏輯造成影響？核能預算的凍結期間，有沒有地熱因此得到重新評估的窗口？",
+          context:"Andrews-Speed & Putra 2024 指出，核安事故可以製造「制度窗口」，但改革成效受精英政治結構制約。NRA 成立後的日本案例是驗證此論點的關鍵節點。",
+          probes:["如果有窗口，為什麼地熱沒有明顯突破？"],
+          core:"制度改革窗口是否真實轉化為地熱預算機會，是排擠效應研究的關鍵反事實問題。", taiwan:null, orig:false, isNew:true, lit:["V3","N2"] }
+      ]
+    },
+    {
+      title: "技術前沿",
+      qs: [
+        { id:"n7", title:"NESTI2050（超臨界地熱計畫）目前進展如何？最大的技術障礙在哪個環節？從現在到商業化，現實的時程大概是多少年？這個計畫的預算穩不穩定，有沒有被砍過？",
+          context:"NESTI2050 是 NEDO 開發超過 400°C 超高溫地熱資源的長期賭注，技術挑戰遠高於傳統地熱。",
+          probes:["超臨界地熱和傳統閃蒸系統最主要的技術差距在哪裡？"],
+          core:"超臨界地熱代表日本的技術押注，預算穩定性反映政策優先序的真實性。", taiwan:"台灣東部高溫地質條件長期而言可能適合超臨界地熱，NESTI2050 的路徑具有直接參考價值。", orig:false, lit:["P1","P3"] },
+        { id:"n8", title:"EGS（增強型地熱系統）在日本目前是什麼發展階段？日本地質條件下，EGS 的機會和限制各是什麼？誘發地震的社會疑慮，有沒有成為實質障礙？",
+          context:"EGS 可以突破傳統地熱對自然熱儲的選址依賴，是全球地熱規模化的重要路徑之一。",
+          probes:[], core:null, taiwan:"台灣高地溫梯度地區的 EGS 可行性值得提早評估，日本路徑是重要參照。", orig:false, lit:[] }
+      ]
+    },
+    {
+      title: "國際合作與台日比較",
+      qs: [
+        { id:"n9", title:"NEDO 目前在地熱領域最重要的國際合作對象和形式是什麼？日本在這些合作中，主要是輸出方還是引進方？",
+          context:"IEA 2024 年首次發布地熱專題報告，全球地熱合作明顯加速。",
+          probes:[], core:null, taiwan:null, orig:false, lit:[] },
+        { id:"n10", title:"如果台灣要建立地熱政策體系，參考日本的經驗，您覺得最需要優先建立的制度能力或機構設計是什麼？台日技術合作的形式中，哪個最具可行性？",
+          context:"台灣目前最大的缺口：探勘資料不足、前期風險融資困難、技術人才稀缺。",
+          probes:[], core:null, taiwan:"此題直接服務 RQ4，也是本次訪談最具政策應用價值的問題。", orig:false, lit:[] }
+      ]
+    }
+  ]
+},
+
+jogmec: {
+  label: "JOGMEC",
+  sections: [
+    {
+      title: "機構角色演變",
+      qs: [
+        { id:"j1", title:"JOGMEC 原本是石油天然氣機構，地熱是後來才加進來的。這個業務轉型，在組織內部是怎麼整合的？地熱在 JOGMEC 內部，是主流業務還是附屬業務？",
+          context:"JOGMEC 前身 JNOC 以化石燃料為核心，地熱是福島後才被正式納入，近年又擴展至氫能、關鍵礦物、CCS。",
+          probes:["地熱與化石燃料業務在預算和人力上，有沒有直接競爭？"],
+          core:"機構路徑依賴會影響地熱補助機制的設計，這是制度分析的起點。", taiwan:"台灣的能源政策功能分散在能源署、工研院、台電等多個機構，尚無 JOGMEC 式的整合型機構。", orig:true, lit:["I2","I1"] },
+        { id:"j2", title:"核能重啟政策確立之後，地熱在 JOGMEC 的定位有沒有實質改變？GX 政策框架讓地熱得到更明確的位置，還是地熱在 GX 中仍屬邊緣？",
+          context:"2022 年後日本明確將核能重啟列為能源安全核心，同時推動 GX 框架，地熱理論上應受惠但實際效果未知。",
+          probes:["有沒有觀察到核能重啟論述在某種程度上「佔走」了原本地熱可以用的政策空間？"],
+          core:"核能與地熱是否存在論述空間的競爭，比預算競爭更難量化但同樣重要。", taiwan:null, orig:true, lit:["N2","V3"] },
+        { id:"j_g4", title:"第七次能源基本計畫（2025）中地熱的目標設定，跟核能重啟的優先排序放在一起看，您認為地熱真的獲得了更高的政策地位，還是目標雖然設了但預算和機構能力的跟進不足？",
+          context:"Tosha et al. 2025 是 JOGMEC 研究員撰寫的最新現況報告，明確記錄第七次能基計的地熱走向，可以作為追問基礎。",
+          probes:["目標和實際執行之間，通常差距最大的是哪個環節——人力、資金，還是地方協議？"],
+          core:"政策宣示與實際資源配置的落差，是評估政策承諾可信度的關鍵指標。", taiwan:null, orig:false, isNew:true, lit:["P3"] }
+      ]
+    },
+    {
+      title: "試掘補助機制",
+      qs: [
+        { id:"j3", title:"在 JOGMEC 的設計邏輯裡，哪些地熱風險應該由政府承擔，哪些應該由市場消化？目前的補助比例是怎麼設定的？有沒有案例可以說明補助機制直接促成了原本不可能的計畫？",
+          context:"地熱探勘一口井可能耗資數億日圓，但最終可能找不到商業規模的資源，這種高不確定性讓純市場投資很難進來。",
+          probes:["補助上限設定的邏輯是什麼——是理論分析還是實務試錯出來的？"],
+          core:"政府風險分擔機制的設計邊界，直接決定地熱投資誘因結構的有效性。", taiwan:"台灣地熱探勘風險幾乎完全由民間承擔，JOGMEC 的風險分界邏輯對台灣制度設計有直接參考價值。", orig:true, lit:["P5","N1"] },
+        { id:"j4", title:"日本地熱資源潛力全球第三，但開發率不到 3%。您認為最根本的制約是什麼——資金、技術、社會接受度、還是法規？這個排列在過去十年有沒有改變？",
+          context:"不同立場的人對這個問題往往有不同答案，JOGMEC 作為補助執行機構，長期接觸第一線案件，最能說清楚。",
+          probes:[], core:"找出真正瓶頸是設計有效政策工具的前提。", taiwan:null, orig:true, lit:[] },
+        { id:"j5", title:"FIT 啟動十多年後，對地熱申請量的實際促進效果如何？費率逐年調降，有沒有影響業者意願？2022 年之後轉向 FIP，對地熱來說是更好還是更差？",
+          context:"地熱開發週期通常 10-15 年，很難搭上 FIT 早期的高費率窗口，這可能是政策效果有限的重要原因。",
+          probes:["有沒有業者因為費率調降而擱置了原本準備推進的計畫？"],
+          core:"政策工具與地熱特性之間的適配性，是解釋「政策投入但效果有限」的核心。", taiwan:"台灣也採用類似 FIT 的躉購費率，日本的經驗有助於台灣評估費率設計是否需要針對地熱長週期調整。", orig:false, lit:["L2","V5"] },
+        { id:"j_g3", title:"地熱投資週期通常 15 年以上，FIP 的市場波動性是否從根本上不適合地熱的融資結構？有沒有業者因為 FIP 的不確定性而擱置了原本計畫中的地熱案？JOGMEC 有沒有考慮倡議「地熱差異化對待」的政策立場？",
+          context:"Maekawa et al. 2022 顯示 FIT→FIP 轉換後，長週期能源的投資動機結構弱化——弱動機投資者比例上升對地熱的影響尤其嚴重。",
+          probes:["PPA（長期購電協議）是否可能比 FIT/FIP 更適合地熱的融資需求？"],
+          core:"政策工具設計與地熱長週期特性的適配性，是解釋地熱在 FIT 後期進展仍有限的核心假說。", taiwan:"台灣若推動費率市場化改革，需要提前考慮地熱的差異化處理。", orig:false, isNew:true, lit:["V5","N1"] }
+      ]
+    },
+    {
+      title: "社會接受度與地方治理",
+      qs: [
+        { id:"j6", title:"目前因地方反對而擱置或放棄的地熱補助申請，大概佔多大比例？地方阻力主要是溫泉業者、地方政府，還是一般居民？近年最有效的溝通做法是什麼？",
+          context:"Kubota et al. (2013) 指出社會接受度才是地熱最根本的障礙，但那已是十多年前的研究。",
+          probes:["FIT 啟動以來，社會接受度的問題有沒有系統性的改善？"],
+          core:"社會接受度是 JOGMEC 補助機制難以用資金工具解決的制度外障礙。", taiwan:null, orig:true, lit:["S1","S4"] },
+        { id:"j7", title:"地方政府在補助案件中通常在哪個階段介入？支持與反對的案例，在背景上有什麼系統性的差異？JOGMEC 有沒有機制幫地方政府建立評估地熱的技術能力？",
+          context:"文獻中對地方政府的角色有兩種截然不同的評估——「守門員」和「促進者」，實際狀況可能兩者都有。",
+          probes:[], core:"地方政府的能動性是否是補助機制發揮效果的前提。", taiwan:null, orig:true, lit:["V4"] },
+        { id:"j8", title:"近年出現溫泉業者自行投資地熱（如土湯溫泉）的案例——讓社區成為受益者，而不只是被諮詢的對象。這種模式的擴散情況如何？在資金和法律安排上面臨哪些制度障礙？",
+          context:"把潛在反對者轉化為利益共同體，被認為可能是根本解決社會接受度問題的路徑。",
+          probes:[], core:"在地化利益分配是否能系統性改善社會接受度，還是只適合特定社區條件。", taiwan:null, orig:true, lit:["S3"] },
+        { id:"j_g6", title:"Shinozaki et al. 2025 的賽局理論分析發現，風險緩解措施（精密監測、鑽探安全保證）的效果顯著優於純財務補償。JOGMEC 的補助設計有沒有反映這個發現？目前的制度安排在「風險溝通」和「財務誘因」之間是否配置失衡？",
+          context:"這個發現有違直覺——多給錢不如多提供技術保障，但這正是政策設計的重要啟示。",
+          probes:["JOGMEC 有沒有在補助計畫中設計強制性的監測和風險溝通要素？"],
+          core:"補助機制的設計邏輯是否與社會接受度研究的最新發現對齊，是政策有效性的核心問題。", taiwan:null, orig:false, isNew:true, lit:["S4"] }
+      ]
+    },
+    {
+      title: "台日比較",
+      qs: [
+        { id:"j9", title:"日本地熱的制度經驗裡，哪個設計最值得台灣直接參考？哪個又因為太依賴日本特有的條件（如 METI 的協調能力、成熟的鑽井生態），在台灣很難複製？",
+          context:"政策移植常面臨「表面相似、結構迥異」的挑戰，同一制度工具在不同的政治經濟背景下效果可能截然不同。",
+          probes:[], core:"可移植的制度設計 vs. 情境高度依賴的設計，是政策學習研究的核心區分。", taiwan:"此題直接服務 RQ4，是訪談最有政策應用價值的問題。", orig:true, lit:[] }
+      ]
+    }
+  ]
+},
+
+criepi: {
+  label: "CRIEPI",
+  sections: [
+    {
+      title: "2013 年論文的後續發展",
+      qs: [
+        { id:"cr1", title:"您 2013 年的研究確認社會接受度才是地熱最根本的障礙。十多年後，這個結論還成立嗎？有沒有什麼是 2013 年沒有預料到的發展？",
+          context:"2013 年後日本經歷了 FIT 啟動、公園法規鬆綁、費率調降、核能重啟討論，以及 GX 框架的出現。",
+          probes:["如果障礙結構有變化，最大的轉折點是什麼時候？"],
+          core:"確認障礙結構是否穩定，是評估政策干預效果的前提。", taiwan:null, orig:true, lit:["S1"] },
+        { id:"cr2", title:"溫泉業者的疑慮，說到底是「科學問題」（擔心水位、水溫、水質），還是「信任問題」（不信任開發商和政府）？科學數據能讓反對者轉變立場嗎？",
+          context:"兩種路徑的政策含義截然不同：前者可以靠技術監測解決，後者需要更深層的制度重設計。",
+          probes:["有沒有案例是數據都很好、但業者仍然反對——說明科學溝通效果有限？"],
+          core:"診斷根源（科學 vs. 信任）直接決定政策干預工具的選擇。", taiwan:null, orig:true, lit:["S1","S5"] },
+        { id:"cr3", title:"日本標準的社區溝通工具（說明會、問卷、環評）有沒有能力識別社區最深層的疑慮？有沒有「說明會順利但後來仍出現強烈反對」的案例？",
+          context:"Saishu et al. (2025) 指出，不熟悉地熱的利害關係人常有「潛在需求」，傳統工具很難識別。",
+          probes:["更有效的需求識別工具或流程，您認為應該是什麼？"],
+          core:"溝通工具的設計缺陷可能是「溝通努力投入很多但信任仍未建立」的重要原因。", taiwan:null, orig:false, lit:["V1"] },
+        { id:"cr_g2", title:"如果傳統說明會和問卷確實遺漏了利害關係人最核心的疑慮，有什麼替代性的研究方法能更有效識別隱性反對動機？有沒有地熱業者或研究機構已在嘗試更深度的質性調查、共創工作坊，或參與式規劃？",
+          context:"Saishu et al. 2025 指出傳統工具遺漏關鍵隱性訴求，但對於哪種替代方法更有效，目前文獻尚無系統性答案。",
+          probes:["有沒有您知道的案例，用了不同於標準說明會的方法，效果明顯更好？"],
+          core:"識別有效的替代性社區研究工具，是提升地熱社會接受度的政策設計前置步驟。", taiwan:null, orig:false, isNew:true, lit:["V1"] }
+      ]
+    },
+    {
+      title: "什麼機制有效，什麼沒效",
+      qs: [
+        { id:"cr4", title:"在您研究的案例中，以下哪種信任建立機制最有實際效果：①長期監測數據公開、②財務收益回饋社區、③讓溫泉業者直接參與投資、④開發前的非正式對話、⑤第三方獨立監測？這些機制之間有沒有先後順序的重要性？",
+          context:"成功案例的信任建立往往是多層次、有序列的——必須先做某件事，後面的機制才能生效。",
+          probes:[], core:null, taiwan:"台灣地熱業者目前缺乏系統性的社區溝通知識，日本的成功案例可以提供具體流程。", orig:true, lit:["I3","S4"] },
+        { id:"cr5", title:"FIT 之後增加最多的是小型溫泉熱利用，大型深層地熱（10MW 以上）進展仍然很慢。兩種類型的社會接受度問題，性質上有什麼根本差異？",
+          context:"小型開發似乎「自然繞過」了大型開發面臨的溫泉業者阻力——但這個直覺是否成立需要確認。",
+          probes:["這個差異是否意味著地熱政策應該明確區分兩種類型，而不是用同一套費率和補助制度？"],
+          core:"大型深層地熱的社會接受度問題若有特殊性，就需要針對性的政策設計。", taiwan:null, orig:true, lit:["S4"] },
+        { id:"cr_g5", title:"社區中的「意見領袖」在地熱共識形成中，實際上扮演了多大的角色？從您研究的案例，意見領袖支持地熱，是否真的能系統性帶動周圍人的態度轉變？如何識別和接觸這些關鍵人物？",
+          context:"Masuda et al. 2022 的 ABM 模型（土湯溫泉案例）顯示，意見領袖的態度對集體決策有顯著放大效應。Shortall & Kharrazi 2017 指出日本集體主義文化使社區共識先決於個人決策。",
+          probes:["如果意見領袖率先支持，反對的少數業者通常如何處理——繼續談，還是等待？"],
+          core:"意見領袖策略若有系統性效果，可以設計成地方溝通的標準流程。", taiwan:null, orig:false, isNew:true, lit:["S3","S5"] },
+        { id:"cr6", title:"近年很多地方政府制定了地熱相關地方條例——有些地方是積極姿態，有些可能只是增加負擔。整體而言，地方條例對地熱開發是助力還是阻力？哪個地方的條例設計您覺得最合理？",
+          context:"大分縣、秋田縣等地陸續制定地熱相關條例，各地設計差異相當大。",
+          probes:[], core:"中央與地方的規範競合是地熱治理的重要面向。", taiwan:null, orig:true, lit:[] }
+      ]
+    },
+    {
+      title: "法規框架",
+      qs: [
+        { id:"cr7", title:"2012、2015 年的公園法規鬆綁，對地熱實際開發量的貢獻有多大？鬆綁的效果是真實的，還是被後來的社會接受度問題和開發成本抵消了？",
+          context:"日本約 80% 未開發的地熱資源在國立公園範圍內，2012 年以前幾乎完全禁止開發。",
+          probes:["現在最難突破的法規禁區還有哪些？"],
+          core:"局部法規鬆綁未必能帶來系統性突破，需要放在整體障礙結構中評估。", taiwan:"台灣許多高潛力地熱區（宜蘭、花蓮）位於保育區附近，日本公園鬆綁的評估對台灣非常有參考價值。", orig:true, lit:["L1"] },
+        { id:"cr_g10", title:"地方政府制定地熱條例有時出於保護目的，但在設計上是否無意中設置了技術上難以達到的標準，反而阻礙了合法的地熱開發？有沒有條例字面上合法、但實際上讓業者望而卻步的案例？",
+          context:"Yousefi et al. 2018 評估了 2012 年公園法規鬆綁後的進展，指出地方規制差異是重要面向，但個別條例的設計缺陷尚未有系統性研究。",
+          probes:["最常見的問題是什麼——申請流程過複雜、技術標準過嚴，還是地方裁量空間太大導致不確定性？"],
+          core:"地方條例的非預期障礙是中央法規鬆綁效果被地方規制抵消的重要路徑。", taiwan:null, orig:false, isNew:true, lit:["L1"] }
+      ]
+    },
+    {
+      title: "台日比較",
+      qs: [
+        { id:"cr8", title:"台灣也有溫泉業者的疑慮，但還涉及原住民族土地權，以及公部門主導歷史造成的信任缺失。您覺得台日兩邊的社會接受度障礙，最根本的相似點和差異點是什麼？",
+          context:"相似的表面現象（溫泉業者反對）可能有完全不同的深層動因，政策移植前需要先「診斷差異」。",
+          probes:[], core:"跨國政策學習的有效性取決於障礙結構的相似性。", taiwan:null, orig:false, lit:[] },
+        { id:"cr9", title:"如果台灣要建立系統性的「地熱社區溝通機制」，參考日本的正反經驗，您會建議什麼具體設計？有哪些是日本走過的彎路，台灣現在還來得及避開？",
+          context:null, probes:[], core:null, taiwan:"此題直接應用於台灣政策設計，也是受訪者可以最自由發揮的空間。", orig:true, lit:[] }
+      ]
+    }
+  ]
+},
+
+jpower: {
+  label: "JPOWER",
+  sections: [
+    {
+      title: "投資策略",
+      qs: [
+        { id:"jp1", title:"地熱在 JPOWER 的電源組合中，目前定位是「核心電源」還是「利基補充」？資本配置上有沒有保障性的地熱份額，還是每個計畫都要個別競爭資源？",
+          context:"JPOWER 同時有水力、煤火力、風力、天然氣、地熱和核能（大間），資源配置決策一定有優先序。",
+          probes:["未來 5-10 年，JPOWER 的地熱投資方向是擴大、維持，還是觀望？"],
+          core:"大型電力公司的地熱投資意願，是地熱產業規模化能否推進的關鍵指標。", taiwan:"台灣沒有類似 JPOWER 這樣的大型電力公司主導地熱開發，台電地熱業務規模極小。", orig:false, lit:[] },
+        { id:"jp2", title:"JPOWER 同時有大間核電廠（還在審查中）和地熱電廠。核電廠的長期審查過程佔用了大量公司資源，這有沒有在某種程度上影響地熱投資的節奏或規模？",
+          context:"大間核電廠自 2014 年申請安全審查至今未獲許可，長期佔用工程人才、法規應對、資本準備的資源。",
+          probes:["兩者是完全分開管理的獨立決策，還是偶爾會在同一個預算或人力上競爭？"],
+          core:"大型電力公司層級的「核能-地熱排擠效應」是 RQ1 在企業維度的直接觀測點。", taiwan:null, orig:false, lit:["N2"] }
+      ]
+    },
+    {
+      title: "案例：Onikobe 與 Wasabizawa",
+      qs: [
+        { id:"jp3", title:"Onikobe（鬼首）的更新工程（2019-2023，12.5→14.9 MW）——當初做這個決定的主要理由是什麼？工程中最大的意外挑戰是什麼？更新工程和新建相比，投資回收的確定性差多少？",
+          context:"Onikobe 是日本近年少數成功的地熱電廠更新案例，老舊電廠更新可能是日本擴大容量的重要路徑。",
+          probes:["Onikobe 未來有沒有進一步擴充容量的計畫？"],
+          core:"老舊電廠更新是實現地熱容量成長的「低風險路徑」，其可行性對政策設計很重要。", taiwan:"台灣清水地熱和宜蘭仁澤電廠等老舊設施也面臨更新，Onikobe 的經驗有直接參考價值。", orig:false, lit:["Yanai"] },
+        { id:"jp4", title:"Wasabizawa（山葵澤，46 MW，2019 年）是日本 23 年來第一座新建的大型地熱廠。開發過程中，哪個階段耗時最長？和溫泉業者的協議花了多久、關鍵突破點是什麼？JOGMEC 試掘補助扮演了多大的作用？",
+          context:"Wasabizawa 從選址到商業運轉超過十年，整個過程見證了 FIT 啟動、補助機制演變，以及地方談判的長期角力。",
+          probes:["如果重新做一次，哪個環節會想用不同的方式處理？"],
+          core:"Wasabizawa 是 FIT 政策工具效果和社區協議機制的直接樣本。", taiwan:"台灣地熱開發目前以 5MW 以下小型計畫為主，Wasabizawa 的大型計畫流程對台灣規模化路徑有重要啟示。", orig:false, lit:["Sasaki","P2"] },
+        { id:"jp_g9", title:"Onikobe 更新決策中，長期累積的地化監測數據（溫度、壓力、地化指標）是否發揮了決定性的說服作用？具體而言，監測數據如何說服公司內部財務部門「這個儲層仍然值得投資」？",
+          context:"Todaka et al. 2025 建立了 Onikobe 的地化流動模型，揭示長期監測數據對理解儲層動態的重要性。這種科學基礎是否真的影響了商業決策，值得第一手確認。",
+          probes:["如果沒有這些長期監測數據，更新決策的說服難度會有多大？"],
+          core:"地化監測作為商業決策工具，是連結地熱科學投資和商業開發邏輯的關鍵環節。", taiwan:null, orig:false, isNew:true, lit:["Todaka"] }
+      ]
+    },
+    {
+      title: "政策工具",
+      qs: [
+        { id:"jp5", title:"地熱開發週期通常 10-15 年，FIT 的費率設計有沒有真正考慮到這個特性？費率從 40 日圓/kWh 逐年調降，對 JPOWER 評估新地熱計畫有什麼實際影響？現在什麼費率水準才算合理回報？",
+          context:"FIT 費率通常在申請時鎖定，但地熱完工往往在費率已大幅調降之後。",
+          probes:[], core:null, taiwan:"台灣躉購費率（類似 FIT）需要考慮地熱的長週期特性，否則可能有同樣的問題。", orig:false, lit:["L2","V5"] },
+        { id:"jp6", title:"FIP 轉型之後，地熱的長期融資變得更困難了嗎？JPOWER 有沒有考慮用 PPA 替代 FIT/FIP 作為地熱電廠的收益保障？",
+          context:"FIP 意味著收益隨電力市場波動，這對需要在計畫啟動時進行長期融資決策的地熱投資者影響很大。",
+          probes:[], core:null, taiwan:null, orig:false, lit:["V5"] }
+      ]
+    },
+    {
+      title: "台日比較",
+      qs: [
+        { id:"jp7", title:"台灣目前沒有像 JPOWER 這樣有長期地熱電廠運營經驗的大型業者，技術知識高度分散。從 JPOWER 的實務角度，您覺得台灣最缺的是什麼——技術能力、融資工具，還是制度設計？",
+          context:null, probes:[], core:null, taiwan:"此題直接對應 RQ4，也是 JPOWER 作為實務業者能提供最具體建議的問題。", orig:false, lit:[] }
+      ]
+    }
+  ]
+},
+
+frea: {
+  label: "FREA",
+  sections: [
+    {
+      title: "FREA 的定位",
+      qs: [
+        { id:"f1", title:"FREA 從一開始就承載著「技術研發」和「帶動福島地方復興」兩個使命。十多年後，在實際研究方向的選擇上，哪個目標的引力更強？",
+          context:"FREA 由 AIST 在福島設立，直接背景是 311 後的復興政策——這種「政策驅動的機構誕生」帶來的制度張力值得釐清。",
+          probes:["有沒有研究方向因為這兩個目標有衝突而感到為難的情形？"],
+          core:"機構使命的清晰度影響資源配置效率和研究成果的應用方向。", taiwan:"台灣若要在地熱潛力地區建立類似機構，需要提前思考技術研發與地方發展如何整合。", orig:false, lit:[] },
+        { id:"f2", title:"福島成為日本再生能源和氫能示範基地，最核心的驅動力是什麼——是核災後的政策特殊待遇、地方政府的主動性，還是 FREA 等研究機構的推動力？若沒有核災背景，類似的聚落能在其他地方形成嗎？",
+          context:"福島 2040 年達成一次能源 100% 再生能源的目標，以及 FH2R 氫能示範場，都是政治符號意義和資源邏輯並存的產物。",
+          probes:[], core:"理解福島模式的形成條件，是評估其可移植性的前提。", taiwan:"台灣若想推動「能源轉型地方示範區」，需要辨識福島模式中哪些可複製、哪些是偶然因素。", orig:true, lit:["V4"] }
+      ]
+    },
+    {
+      title: "地熱與氫能整合",
+      qs: [
+        { id:"f3", title:"太陽能和風能容量因數低（15-30%），製氫成本偏高；地熱容量因數高（85-95%），理論上製氫效率更好。但地熱規模和地理分布有限制。您怎麼評估地熱作為製氫電源的競爭優勢和根本限制？",
+          context:"多數綠氫計畫以太陽能或風能為基礎，但高容量因數的地熱提供了一個不同的路徑值得評估。",
+          probes:["地熱-電解-氫能整體能源效率，和太陽能路徑相比目前差距有多大？"],
+          core:"地熱-氫能耦合的技術可行性評估，是判斷這個方向值不值得政策投資的前提。", taiwan:"台灣同時推動地熱和氫能，但兩者缺乏整合性規劃——若耦合有可行性，政策框架需要提早調整。", orig:true, lit:[] },
+        { id:"f4", title:"FREA 目前有沒有地熱與氫能整合的具體研究計畫？主要路徑是「地熱發電→電解製氫」，還是也在探索地熱熱能（150-350°C）的直接利用？哪個整合路徑在未來 10 年內最具可行性？",
+          context:"地熱的熱能（而不只是電力）可能對熱化學製氫或工業製程脫碳也有應用機會。",
+          probes:[], core:"FREA 的實際研究布局，反映了日本對地熱-氫能整合路徑的現實評估。", taiwan:null, orig:true, lit:[] },
+        { id:"f5", title:"若 NESTI2050 超臨界地熱（400°C 以上）未來商業化，是否會根本改變地熱製氫的競爭力？在那之前，傳統地熱（150-300°C）製氫在經濟上已有投資可行性，還是仍需等待技術突破？",
+          context:"超臨界地熱能量密度遠高於傳統地熱，單一場址的規模可能大幅提升，這可能是製氫規模化的轉折點。",
+          probes:[], core:"技術路徑的時序排列對政策投資優先序設定至關重要。", taiwan:"台灣若要布局地熱-氫能整合，需要決定是走近期可行但規模有限的路徑，還是等待超臨界技術。", orig:true, lit:["P1","P3"] }
+      ]
+    },
+    {
+      title: "福島創新聚落與地方治理",
+      qs: [
+        { id:"f6", title:"FREA 設立的目標之一是促進福島再生能源的產業化。十多年後，這個聚落是否已形成自我強化的產業生態，還是仍高度依賴公共資金？有沒有研究成果真正轉化為商業產品的案例？",
+          context:null, probes:[], core:"研究機構的商業化成效，是評估研究-產業橋接模式有效性的關鍵指標。", taiwan:null, orig:true, lit:["V7"] },
+        { id:"f7", title:"311 後東北地區的地方行為者（地方政府、社區、地方企業）在能源政策中的角色，真的出現了實質性的「去中央化」轉變嗎？這個轉變是持久的結構性改變，還是靠政策特殊待遇維持的？",
+          context:"學術界對這個問題有不同評估，FREA 長期在東北工作，最有條件提供第一手觀察。",
+          probes:["在地熱開發案例中，有沒有可以觀察到的具體體現？"],
+          core:null, taiwan:null, orig:false, lit:["V4","V7"] },
+        { id:"f_g8", title:"311 後東北地區地方能源行為者的角色轉型，在制度上是否已被正式化——例如透過地方能源計畫、社區能源法規，或是地方政府設立專責機構？還是這種轉型主要是非正式的、依賴個別領導人的，一旦關鍵人物離開就可能消退？",
+          context:"Fraser & Aldrich 2020 記錄了福島後地方行為者的角色轉型，但轉型是否具有制度韌性仍是開放問題。Hager & Hamagami 2020 指出，地方RE計畫在中央政策收緊後的存活率取決於制度化程度。",
+          probes:["有沒有案例是原本積極的社區能源計畫，因為關鍵地方領袖的離開而明顯衰退？"],
+          core:"轉型的制度化程度決定了「地方主導型地熱開發」模式是否具有可持續性和可擴展性。", taiwan:null, orig:false, isNew:true, lit:["V4","V7"] }
+      ]
+    },
+    {
+      title: "台日比較",
+      qs: [
+        { id:"f8", title:"台灣目前地熱和氫能的研究分別在不同機構，幾乎沒有整合性的規劃。以 FREA 的研究強項，台日在地熱-氫能整合研究上最具潛力的合作方向是什麼？哪種合作形式（研究員互訪、聯合計畫、技術授權）最具近期可行性？",
+          context:null, probes:[], core:null, taiwan:"此題直接服務 RQ4。", orig:true, lit:[] },
+        { id:"f9", title:"台灣東部若要推動類似福島的「再生能源+地方創生」整合示範，福島模式中哪些制度設計元素是可複製的，哪些則必須高度依賴核災後的特殊資源挹注而難以移植？",
+          context:null, probes:[], core:null, taiwan:"此題探索政策創新的可移植性邊界，是台日比較研究的核心問題。", orig:true, lit:[] }
+      ]
+    }
+  ]
+},
+
+tohoku: {
+  label: "東北自然能源",
+  sections: [
+    {
+      title: "進入市場的邏輯",
+      qs: [
+        { id:"t1", title:"東北自然能源當初進入地熱開發的主要動機是什麼？相較於 JPOWER 這樣的大型業者和溫泉旅館的小型自投，公司的核心競爭優勢在哪裡？",
+          context:"民間中小型地熱開發商夾在大型電力公司和小型在地業者之間，面對的市場環境最複雜。",
+          probes:[], core:"中小型業者的進入邏輯，反映地熱市場的結構特性。", taiwan:null, orig:false, lit:[] },
+        { id:"t2", title:"回頭看，開發過程中哪個環節最出乎意料地耗時耗力——融資、技術、地方關係，還是法規？若有機會重新配置公司資源，您會把更多資源投在哪裡？",
+          context:"不同規模的業者對瓶頸的感受很不一樣，中小型業者的視角最能揭示政策工具的真正缺口。",
+          probes:[], core:null, taiwan:null, orig:false, lit:[] }
+      ]
+    },
+    {
+      title: "地方談判的現實",
+      qs: [
+        { id:"t3", title:"在您實際參與的地方溝通案例中，溫泉業者最常提出的疑慮是什麼？這些疑慮更像是「科學問題」還是「不信任問題」？有沒有原本強烈反對、後來轉為接受的案例，關鍵轉折是什麼？",
+          context:"第一線的談判經驗是學術研究很難觸及的隱性知識，只有坐過談判桌的人才能說清楚。",
+          probes:[], core:null, taiwan:"台灣溫泉業者（礁溪、知本）對地熱普遍保守，日本的談判突破方式有直接參考價值。", orig:false, lit:["S1"] },
+        { id:"t4", title:"建立地方信任，哪些做法真的有效？有沒有投入了很多時間和資源、但效果不如預期的溝通方式？如果重新規劃一個新案的社區溝通策略，您會怎麼排列各環節的順序？",
+          context:"文獻中列了很多理論上有效的機制（透明、收益共享、過程公正），但實際效果因情境而異。",
+          probes:[], core:null, taiwan:null, orig:false, lit:[] },
+        { id:"t5", title:"「讓社區直接投資地熱，把反對者變成利益共同體」——這個模式在實際操作上面臨哪些制度障礙？溫泉業者或居民真的有財務能力和意願參與投資嗎？",
+          context:"土湯溫泉等案例已有先例，但這個模式能不能複製擴散，需要聽從業者評估。",
+          probes:[], core:"社區共同投資是否是可規模化的解決方案，還是只適合特定社區條件。", taiwan:null, orig:false, lit:["S3"] }
+      ]
+    },
+    {
+      title: "政策工具的使用感受",
+      qs: [
+        { id:"t6", title:"JOGMEC 的試掘補助，對中小型業者真的夠用嗎？補助申請的流程繁不繁複？哪個環節最有幫助？如果能改一件事，您希望改什麼？",
+          context:"補助制度的設計效果，最需要從使用者端來驗證，尤其是中小型業者更容易被行政負擔卡住。",
+          probes:[], core:null, taiwan:"台灣若要建立類似補助機制，提前了解哪些設計會讓中小型業者卻步，可以避免制度設計的常見錯誤。", orig:false, lit:[] },
+        { id:"t7", title:"FIT 費率調降對公司的財務模型有什麼實際影響？FIP 的轉型讓長期融資變得更困難嗎？",
+          context:"開發週期超過 10 年的地熱計畫，對政策工具的中途改變特別脆弱。",
+          probes:[], core:null, taiwan:null, orig:false, lit:["V5"] }
+      ]
+    },
+    {
+      title: "台日比較",
+      qs: [
+        { id:"t8", title:"台灣的地熱業者正在走一條和東北自然能源十年前類似的路——缺資料、缺技術人才、缺社區溝通工具。從您走過的歷程，您覺得台灣最需要先解決哪個問題？如果只能給一句話的建議，會是什麼？",
+          context:null, probes:[], core:null, taiwan:"此題是整個訪談最直接服務於台灣政策應用的問題。", orig:false, lit:[] }
+      ]
+    }
+  ]
+}
+
+};
+
+// ─── RENDER ─────────────────────────────────────────────────────────
+
+let checkedIds = new Set();
+let filterOn = false;
+let currentInst = 'common';
+
+function renderAll() {
+  Object.keys(DATA).forEach(instId => {
+    const inst = DATA[instId];
+    const secEl = document.getElementById('sec-' + instId);
+    if (!secEl) return;
+    let html = secEl.querySelector('.inst-header').outerHTML;
+
+    let qNum = 0;
+    inst.sections.forEach(section => {
+      html += `<div class="section-label">${section.title}</div>`;
+      section.qs.forEach(q => {
+        qNum++;
+        const checked = checkedIds.has(q.id) ? 'checked' : '';
+        const origBadge = q.orig ? `<span class="badge badge-orig">原始訪綱</span>` : '';
+        const newBadge = q.isNew ? `<span class="badge badge-new">新增</span>` : '';
+
+        let bodyHtml = '';
+        if (q.context) bodyHtml += `<div class="q-context">${q.context}</div>`;
+        if (q.probes && q.probes.length > 0) {
+          bodyHtml += `<div class="q-probes"><div class="probe-label">追問</div>`;
+          q.probes.forEach(p => { bodyHtml += `<div class="probe-item">${p}</div>`; });
+          bodyHtml += `</div>`;
+        }
+        const hasCore = q.core && q.taiwan;
+        const onlyCore = q.core && !q.taiwan;
+        const onlyTaiwan = !q.core && q.taiwan;
+        if (hasCore) {
+          bodyHtml += `<div class="q-meta"><div class="meta-box"><div class="mlabel">問題核心</div><p>${q.core}</p></div><div class="meta-box"><div class="mlabel">台灣意涵</div><p>${q.taiwan}</p></div></div>`;
+        } else if (onlyCore) {
+          bodyHtml += `<div class="q-meta" style="grid-template-columns:1fr"><div class="meta-box"><div class="mlabel">問題核心</div><p>${q.core}</p></div></div>`;
+        } else if (onlyTaiwan) {
+          bodyHtml += `<div class="q-meta" style="grid-template-columns:1fr"><div class="meta-box"><div class="mlabel">台灣意涵</div><p>${q.taiwan}</p></div></div>`;
+        }
+        if (q.lit && q.lit.length > 0) {
+          bodyHtml += `<div class="lit-chips"><div class="lit-label">文獻來源</div>`;
+          q.lit.forEach(code => {
+            const l = LIT[code];
+            if (l) bodyHtml += `<span class="lit-chip lit-${l.cat}" title="${l.desc}">${l.label}</span>`;
+          });
+          bodyHtml += `</div>`;
+        }
+
+        html += `
+        <div class="q-card${checked?' checked':''}" id="card-${q.id}">
+          <div class="q-top" onclick="toggleCard('${q.id}', event)">
+            <input type="checkbox" class="q-check" ${checked} onclick="toggleCheck('${q.id}', event)">
+            <span class="q-num">Q${qNum}</span>
+            <span class="q-title">${q.title}</span>
+            <span class="q-right">
+              ${origBadge}${newBadge}
+              <span class="chevron">›</span>
+            </span>
+          </div>
+          <div class="q-body">${bodyHtml || '<p style="color:#aaa;font-size:13px">（無補充說明）</p>'}</div>
+        </div>`;
+      });
+    });
+
+    secEl.innerHTML = html;
+  });
+  updateCount();
+}
+
+function toggleCard(id, e) {
+  if (e.target.type === 'checkbox') return;
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('open');
+}
+
+function toggleCheck(id, e) {
+  e.stopPropagation();
+  if (checkedIds.has(id)) {
+    checkedIds.delete(id);
+    document.getElementById('card-' + id).classList.remove('checked');
+  } else {
+    checkedIds.add(id);
+    document.getElementById('card-' + id).classList.add('checked');
+  }
+  updateCount();
+}
+
+function selectAll(val) {
+  const activeSection = document.querySelector('.inst-section.active');
+  if (!activeSection) return;
+  const cards = activeSection.querySelectorAll('.q-card');
+  cards.forEach(card => {
+    const id = card.id.replace('card-', '');
+    const cb = card.querySelector('.q-check');
+    if (val) {
+      checkedIds.add(id);
+      card.classList.add('checked');
+      if (cb) cb.checked = true;
+    } else {
+      checkedIds.delete(id);
+      card.classList.remove('checked');
+      if (cb) cb.checked = false;
+    }
+  });
+  updateCount();
+}
+
+function toggleFilter() {
+  filterOn = !filterOn;
+  document.body.classList.toggle('show-only', filterOn);
+  document.getElementById('filterBtn').classList.toggle('primary', filterOn);
+}
+
+function updateCount() {
+  document.getElementById('count-badge').textContent = `已選 ${checkedIds.size} 題`;
+}
+
+function show(id) {
+  document.querySelectorAll('.inst-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+  currentInst = id;
+}
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
